@@ -25,6 +25,7 @@
   },
   "private": true,
   "scripts": {
+    "design-lint": "node scripts/design-lint.mjs",
     "axe-check": "node scripts/axe-check.mjs",
     "build": "vite build",
     "check:frescor": "node scripts/check-frescor.mjs",
