@@ -2,7 +2,7 @@
 
 Camada adicional aos 9 auditores AUD-01 a 09 e à auditoria mecânica: nenhum substitui o outro, ambos crescem, nada diminui. Achado de especialista que vira critério geral entra também no auditor/detector correspondente na mesma passada.
 
-**Amarração:** vereditos sobre a árvore do commit de nascimento do lote 21/12/2026; o SHA exato é registrado no fechamento do lote (push novo invalida o veredito afetado, A78).
+**Amarração:** vereditos conferidos na passada ESP-01 a ESP-07 de 21/12/2026 sobre a árvore resultante desta passada, marcada pela tag v1.0.0 com release e SBOM (push novo invalida o veredito afetado, A78).
 **Evidência local desta passada:** 107 testes verdes, coverage linhas 100 / branches 100 / funções 100 / statements 100, lint, typecheck checkJs, fuzz 4000 iterações, build, console zero, axe 0 critical/serious nos 3 viewports, regressão visual com baselines olhadas, performance dentro do budget, canário A49 plantado.
 Referência (arsenal/skill da disciplina + baseline) para decisão para evidência em cada linha; departamento sem superfície é N/A justificado, nunca pulado.
 
