@@ -1,0 +1,32 @@
+# Frescor de dados (auditoria quíntupla 17/12/2026, piso A87): a
+# validade das regras (src/lib/dados.js) é conferida TODO DIA, mesmo
+# sem push - regra vencida falha aqui até as fontes serem reconferidas.
+# Actions pinadas por SHA (actions.lock).
+name: Frescor de dados
+
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  frescor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.24.0
+      - name: Checar frescor (validade das regras e fontes)
+        run: npm run check:frescor

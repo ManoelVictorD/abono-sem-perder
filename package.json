@@ -1,0 +1,50 @@
+{
+  "description": "Verificação guiada e 100% local do abono PIS/Pasep 2026: requisitos, valor proporcional aos meses trabalhados em 2024 até R$ 1.621, banco pagador (Caixa para PIS, Banco do Brasil para Pasep) e prazo seguro de 28/12/2026 contra a data divergente de 30/12. PWA offline, tudo local, sem pedir senha, ferramenta educativa.",
+  "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.3.0",
+    "knip": "6.57.0",
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.66.0",
+    "pngjs": "^7.0.0",
+    "typescript": "5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24.24.0"
+  },
+  "license": "MIT",
+  "name": "abono-sem-perder",
+  "overrides": {
+    "minimatch": "^11.0.8",
+    "qs": "^6.16.1"
+  },
+  "private": true,
+  "scripts": {
+    "axe-check": "node scripts/axe-check.mjs",
+    "build": "vite build",
+    "check:frescor": "node scripts/check-frescor.mjs",
+    "console-check": "node scripts/console-check.mjs",
+    "dev": "vite",
+    "format-check": "node scripts/format-check.mjs",
+    "fuzz": "node scripts/fuzz.mjs",
+    "gate-visual": "node scripts/gate-visual.mjs",
+    "lint": "node scripts/lint-real.mjs",
+    "perf-budget": "node scripts/performance-budget.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:mutation": "stryker run",
+    "typecheck": "tsc --noEmit",
+    "visual-check": "node scripts/visual-regression.mjs",
+    "knip": "knip",
+    "links": "node scripts/verificar-links.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

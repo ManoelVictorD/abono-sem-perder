@@ -1,0 +1,55 @@
+{
+  "background_color": "#f6efdd",
+  "description": "Confira se você tem abono PIS/Pasep 2026 parado: requisitos, valor pelos meses de 2024, banco pagador e prazo seguro de 28/12. Tudo local, sem pedir senha, ferramenta educativa.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "Abono Sem Perder",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "Sem Perder",
+  "start_url": "./",
+  "theme_color": "#0d3b2e",
+  "screenshots": [
+    {
+      "src": "screenshots/resultado-desktop.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Tela principal no computador"
+    },
+    {
+      "src": "screenshots/resultado-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Tela principal no celular"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Conferir meu abono",
+      "short_name": "Conferir abono",
+      "url": "./#conferir"
+    }
+  ]
+}

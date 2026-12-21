@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Gate visual / mutação
+tests/visual/diff-*.png
+reports/
+.stryker-tmp/
+tests/visual/atual-*.png
