@@ -17,4 +17,7 @@ Use o **Private Vulnerability Reporting** deste repositório (aba Security, Repo
 
 ## Versões suportadas
 
-A versão publicada no GitHub Pages (branch `main`) é a única suportada.
+| Versão | Suporte |
+|---|---|
+| 1.0.x (atual: 1.0.0) | Sim, correções de segurança |
+| anteriores a 1.0.0 | Não |
