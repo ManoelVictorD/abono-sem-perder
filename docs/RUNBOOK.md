@@ -1,60 +1,70 @@
-# Runbook de operação: Abono Sem Perder
+# Operação do Abono Sem Perder
 
-Superfície operada: site estático e PWA local, sem servidor próprio. Este runbook cobre a
-demonstração pública e o caminho de recuperação. Dado local da
-pessoa nunca é tocado pela recuperação.
+Este guia cobre a página pública de conferência do abono PIS/Pasep 2026.
+O cálculo roda inteiro no aparelho de quem visita: não existe servidor
+nosso guardando CPF, salário ou resposta do questionário. Por isso quase
+todo incidente aqui é de conteúdo vencido ou de página fora do ar, e não
+de banco de dados.
 
-## Sinais
+## O relógio que manda neste projeto
 
-- Workflow de uptime de hora em hora: falha abre issue de alerta e a
-  issue só fecha com recuperação verificada, nunca por silêncio.
-- CI do HEAD: lint, tipos, testes, orçamento de performance e
-  conferência de links reprovam antes da publicação.
-- Na interface, `window.__observabilidadeUi` guarda erros, quadros
-  longos e Core Web Vitals do aparelho, sem enviar nada para fora.
-- Painel de operação: aba Actions do repositório, issue de alerta do
-  uptime e página de releases. Sem serviço pago de observabilidade,
-  o custo de observabilidade é zero e declarado: GitHub Actions,
-  GitHub Pages e o registro local da interface.
+Duas datas finais circularam para o saque de 2026: 28/12/2026 no
+Ministério do Trabalho e Emprego e 30/12/2026 na página da Caixa. A
+interface mostra o prazo seguro, o mais cedo dos dois. Se uma fonte
+oficial mudar a data, o sintoma operacional é o texto da tela ficar
+errado mesmo com a página no ar. A vigia disso é o script de frescor:
+rode `npm run check:frescor` e leia a saída antes de qualquer outra
+coisa. Ele reprova quando a conferência das fontes passa da validade
+registrada em `src/lib/dados.js`.
 
-## Alerta por taxa de queima
+## Subir uma correção
 
-Objetivo de disponibilidade da demonstração: 99% das verificações
-horárias no mês, orçamento de erro de 1%. A taxa de queima é a taxa
-de erro observada dividida pela permitida, em janelas múltiplas
-(Google SRE Workbook, capítulo 5), calculada por `scripts/taxa-de-queima.mjs`:
+1. Ajuste a regra ou o dado em `src/lib/regras.js` e `src/lib/dados.js`,
+   nunca direto na tela em `src/ui.js`.
+2. Rode `npm run build` e depois `npm run preview` para olhar o
+   resultado em `http://127.0.0.1:4173` como visitante.
+3. Confira o console com `npm run console-check`: mensagem no console
+   reprova a publicação.
+4. O merge na branch principal dispara o workflow `pages.yml`, que
+   publica no GitHub Pages. Acompanhe a execução até o fim; página
+   antiga em cache de service worker some na segunda visita.
 
-| Queima | Janela longa | Janela curta | Ação |
-|---|---|---|---|
-| 6 ou mais | 24 h | 1 h | tratar como incidente e corrigir na mesma passada |
-| 3 ou mais | 72 h | 6 h | abrir correção priorizada e acompanhar |
-| 1 ou mais | 30 dias | 72 h | revisar o orçamento e a causa na rotação |
+## Sinais de saúde
 
-A janela longa prova o gasto relevante e a curta prova que ele
-continua. Falha única do uptime já abre a issue; a queima decide a
-urgência, não substitui o alerta.
+O workflow `uptime.yml` visita o endereço público e confere resposta e
+título; o objetivo e o orçamento de erro estão em `docs/SLO.md`. Saúde
+aqui também é número certo: valor por meses trabalhados em 2024,
+banco pagador conforme o vínculo (empresa privada paga pela Caixa,
+serviço público pelo Banco do Brasil) e os requisitos de cinco anos de
+cadastro e trinta dias de carteira. Um erro nesses três pontos é
+incidente grave mesmo com uptime perfeito.
 
-## Recuperação
+## Diagnóstico pelos sintomas
 
-1. Confirmar a falha no workflow de uptime e no CI do HEAD.
-2. Voltar para a release anterior conforme `docs/ROLLBACK.md`.
-3. Conferir a demonstração no ar e o console silencioso.
-4. Fechar a issue de alerta só depois da verificação.
+- Visitante diz que o valor não bate: reproduza com os meses que ele
+  informou, compare com a tabela em `src/lib/regras.js` e rode a suíte
+  de testes do cálculo antes de mexer em texto.
+- Página branca após publicação: abra o console do navegador, procure
+  erro de módulo e confira se o `vite build` gerou os arquivos com
+  hash novo; service worker preso se resolve publicando de novo, sem
+  pedir para o visitante limpar cache.
+- Frescor reprovando no CI: não é falha de código, é fonte vencida.
+  Reconferir Ministério e Caixa, atualizar a data de conferência e só
+  então liberar.
+- Relato de pedido de senha: a ferramenta nunca pede senha. Trate como
+  golpe usando o nome do projeto e responda com o endereço oficial.
 
-## Postmortem sem culpa
+## Voltar atrás
 
-Incidente fechado ganha registro curto: linha do tempo, impacto,
-causa raiz, o que a detecção pegou e o que não pegou, e correção com
-dono e prazo. Sem nome de culpado: o sistema é que falhou. O
-registro entra no repositório, em `docs/`, e a lição vira critério
-ou teste quando couber.
+Se uma publicação piorar a conferência, o rollback é republicar a
+release anterior pelo fluxo de `docs/ROLLBACK.md`: o dado que a pessoa
+digitou mora só no aparelho dela e não é tocado pela reversão. Nunca
+reescreva tag já publicada; correção sai em versão nova.
 
-## Métricas por tipo de superfície
+## Quem chamar
 
-Serviço com pedidos usa RED: taxa, erros e duração por rota.
-Recurso com fila ou aparelho usa USE: utilização, saturação e
-erros. Superfície estática sem servidor declara isso e usa uptime,
-CI e Core Web Vitals locais, sem inventar métrica de servidor.
-Tracing distribuído é superfície inexistente sem serviço próprio
-em rede; havendo serviço, o registro estruturado com identificador
-de pedido é o primeiro passo e o tracing entra com ele.
+O mantenedor é o dono do repositório. Falha de conteúdo com prazo
+perto, por exemplo data errada na véspera do fim do saque, escala na
+hora por issue de alerta marcada como urgente. Suspeita de segurança,
+como página clonada pedindo credencial, segue o canal privado descrito
+em `SECURITY.md`, sem detalhe público antes da contenção.

@@ -157,3 +157,7 @@ só por superfície inexistente, conferido ao vivo nesta passada.
 
 - ESP-18 Documentação e DX: PASSA nesta passada. Criado `llms.txt` na raiz com título, resumo coerente com o README e links só para arquivos existentes, conferidos um a um. Índice Diátaxis em `docs/DOCUMENTACAO.md` separando tutorial, guia de tarefa, referência e explicação sobre os documentos que existem, com modo ausente registrado quando for o caso, sem conteúdo inventado.
 - ESP-19 Release e supply chain: PASSA nesta passada no recorte conferido. `SECURITY.md` ganhou tabela de versões suportadas verdadeira para a versão real do repo (1.0.0), preservado o canal de reporte já existente. CHANGELOG conferido contra essa versão. Guia de release existente em docs/RELEASE.md.
+
+## ESP-20 Observabilidade e incidente: correção pós-re-auditoria de 2026-12-23
+
+- Veredito ESP-20: PASSA nesta correção. A re-auditoria da passada de 2026-12-23 16:30 reprovou `docs/RUNBOOK.md` por similaridade de molde com runbooks de outros repositórios. O documento foi reescrito específico deste serviço: runbook reescrito em torno do prazo de saque e do frescor das fontes oficiais, com diagnóstico por sintoma do visitante. Temas de subida, saúde, diagnóstico, rollback e escalação presentes, com comandos reais do repositório.
