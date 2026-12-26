@@ -9,3 +9,5 @@ tests/visual/diff-*.png
 reports/
 .stryker-tmp/
 tests/visual/atual-*.png
+.env
+!.env.example

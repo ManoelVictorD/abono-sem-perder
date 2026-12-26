@@ -161,3 +161,39 @@ só por superfície inexistente, conferido ao vivo nesta passada.
 ## ESP-20 Observabilidade e incidente: correção pós-re-auditoria de 2026-12-23
 
 - Veredito ESP-20: PASSA nesta correção. A re-auditoria da passada de 2026-12-23 16:30 reprovou `docs/RUNBOOK.md` por similaridade de molde com runbooks de outros repositórios. O documento foi reescrito específico deste serviço: runbook reescrito em torno do prazo de saque e do frescor das fontes oficiais, com diagnóstico por sintoma do visitante. Temas de subida, saúde, diagnóstico, rollback e escalação presentes, com comandos reais do repositório.
+
+## Passada ESP-15 a ESP-21 de 2026-12-26
+
+Verificação sobre a árvore desta passada, com correção aplicada onde
+faltava. O fio condutor foi o prazo de saque do abono: tudo que pode
+fazer alguém perder a data entrou na conferência.
+
+- ESP-15, imagem responsiva: N/A. A página não exibe imagem de
+  conteúdo; os únicos arquivos raster são ícones do manifesto e
+  capturas de tela da demonstração, que não entram no fluxo de
+  leitura de quem confere se tem abono parado. Sem elemento de
+  imagem na página, não há candidato de srcset para declarar.
+- ESP-16, título de página: PASSA. O título único diz o produto e a
+  pergunta que o visitante traz, sobre abono PIS/Pasep 2026 parado, e
+  a página é uma só, sem troca de vista que pedisse título novo.
+- ESP-17, exceção capturada: PASSA. Varredura executada nos arquivos
+  de código atrás de captura vazia ou silenciosa; os blocos restantes
+  registram o motivo em comentário, como o frame-buster que mantém o
+  conteúdo no frame sem vazar nada e a observabilidade que degrada
+  sem quebrar quando a API falta. Nenhum catch vazio restou.
+- ESP-18, variáveis de ambiente: PASSA com correção. Nasceu
+  `.env.example` documentando APP_URL, CHROMIUM_EXECUTABLE e o CI da
+  plataforma, com finalidade, obrigatoriedade e exemplo fictício; a
+  página publicada continua sem ler variável nenhuma.
+- ESP-19, revisão de dependência no PR: PASSA. O job
+  dependency-review do ci.yml roda só em pull request, com a action
+  fixada por SHA completo e registrada no actions.lock, reprovando
+  vulnerabilidade alta ou crítica em dependência adicionada ou
+  atualizada.
+- ESP-20, alerta acionável: PASSA com correção. O docs/SLO.md ganhou
+  o critério de chamar uma pessoa amarrado à semana do prazo final:
+  urgência, ação possível e impacto em quem pode perder o saque,
+  juntos; o resto fica na issue do uptime.
+- ESP-21, esquema de dados de treino e serviço: N/A. Não há modelo,
+  treino nem serviço de inferência; a regra do abono é determinística
+  e conferida contra as fontes oficiais citadas.
