@@ -1,7 +1,7 @@
 {
   "description": "Verificação guiada e 100% local do abono PIS/Pasep 2026: requisitos, valor proporcional aos meses trabalhados em 2024 até R$ 1.621, banco pagador (Caixa para PIS, Banco do Brasil para Pasep) e prazo seguro de 28/12/2026 contra a data divergente de 30/12. PWA offline, tudo local, sem pedir senha, ferramenta educativa.",
   "devDependencies": {
-    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/core": "^10.2.0",
     "@stryker-mutator/vitest-runner": "^10.1.1",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
